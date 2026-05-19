@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Arta's Beauty | Catalog</title>
+  <!-- Bootstrap 5 + Font Awesome + Google Fonts + jQuery + AOS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;400;500;600;700;800&family=Playfair+Display:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      cursor: none;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: linear-gradient(135deg, #fff5f8 0%, #ffe4ed 50%, #ffd9e6 100%);
+      color: #4a2c34;
+      overflow-x: hidden;
+      scroll-behavior: smooth;
+    }
+
+    /* Custom Cursor Glow */
+    .cursor-glow {
+      position: fixed;
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255,122,158,0.6) 0%, rgba(255,90,130,0.4) 40%, rgba(255,122,158,0) 70%);
+      pointer-events: none;
+      z-index: 9999;
+      transform: translate(-50%, -50%);
+      transition: width 0.2s, height 0.2s, background 0.2s;
+      box-shadow: 0 0 30px rgba(255, 90, 130, 0.7);
+      backdrop-filter: blur(3px);
+    }
+
+    .cursor-dot {
+      position: fixed;
+      width: 8px;
+      height: 8px;
+      background: #ff5a82;
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 10000;
+      transform: translate(-50%, -50%);
+      box-shadow: 0 0 15px #ff7a9e;
+    }
+
+    /* Navbar Glass */
+    .navbar-glass {
+      background: rgba(255, 245, 248, 0.95);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid rgba(255, 160, 180, 0.3);
+      transition: all 0.3s;
+    }
+
+    .nav-link-custom {
+      color: #a14262 !important;
+      font-weight: 600;
+      transition: 0.3s;
+      position: relative;
+    }
+
+    .nav-link-custom:hover {
+      color: #ff4d7a !important;
+      transform: translateY(-2px);
+    }
+
+    .nav-link-custom::after {
+      content: '';
+      position: absolute;
+      bottom: -4px;
+      left: 0;
+      width: 0%;
+      height: 2px;
+      background: linear-gradient(90deg, #ff7a9e, #ffb3c6);
+      transition: width 0.3s;
+    }
+
+    .nav-link-custom:hover::after {
+      width: 100%;
+    }
+
+    /* Buttons */
+    .btn-pink-gradient {
+      background: linear-gradient(115deg, #ff85a8, #ff5a82, #ff3a6b);
+      background-size: 200% auto;
+      border: none;
+      padding: 12px 32px;
+      border-radius: 60px;
+      font-weight: 700;
+      color: white;
+      transition: 0.4s;
+      box-shadow: 0 10px 20px rgba(255, 80, 120, 0.3);
+    }
+
+    .btn-pink-gradient:hover {
+      background-position: right center;
+      transform: scale(1.02) translateY(-3px);
+      box-shadow: 0 18px 28px rgba(255, 60, 100, 0.4);
+    }
+
+    .btn-outline-pink {
+      border: 2px solid #ff85a8;
+      background: transparent;
+      border-radius: 60px;
+      padding: 10px 28px;
+      color: #c94f74;
+      font-weight: 600;
+      transition: 0.3s;
+    }
+
+    .btn-outline-pink:hover {
+      background: linear-gradient(115deg, #ff85a8, #ff5a82);
+      color: white;
+      transform: translateY(-2px);
+    }
+
+    /* Glass Cards */
+    .glass-card {
+      background: rgba(255, 248, 250, 0.88);
+      backdrop-filter: blur(12px);
+      border-radius: 2rem;
+      border: 1px solid rgba(255, 200, 210, 0.5);
+      transition: all 0.4s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+      box-shadow: 0 20px 35px -12px rgba(0, 0, 0, 0.08);
+    }
+
+    .glass-card:hover {
+      transform: translateY(-10px) scale(1.01);
+      background: rgba(255, 245, 250, 0.96);
+      border-color: rgba(255, 140, 170, 0.6);
+      box-shadow: 0 30px 45px -15px rgba(255, 80, 120, 0.2);
+    }
+
+    .catalog-icon {
+      background: linear-gradient(145deg, #fff0f4, #ffe4ec);
+      width: 100px;
+      height: 100px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 45px;
+      font-size: 2.8rem;
+      color: #e86f92;
+      margin: 0 auto 1.2rem auto;
+      transition: 0.3s;
+      box-shadow: 12px 12px 24px rgba(255, 160, 180, 0.2), -8px -8px 16px rgba(255, 255, 255, 0.7);
+    }
+
+    .glass-card:hover .catalog-icon {
+      background: linear-gradient(145deg, #ffe0ea, #ffd0de);
+      color: #ff4d7a;
+      transform: scale(1.05);
+    }
+
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-weight: 800;
+      background: linear-gradient(125deg, #cf5a7e, #ff89ab, #e86f92);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      display: inline-block;
+    }
+
+    .title-underline {
+      position: relative;
+    }
+
+    .title-underline:after {
+      content: '';
+      position: absolute;
+      bottom: -12px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 80px;
+      height: 3px;
+      background: linear-gradient(90deg, #ffb3c6, #ff7a9e, #ffb3c6);
+      border-radius: 3px;
+      animation: pulseWidth 2s infinite;
+    }
+
+    @keyframes pulseWidth {
+      0% { width: 60px; opacity: 0.7; }
+      50% { width: 120px; opacity: 1; }
+      100% { width: 60px; opacity: 0.7; }
+    }
+
+    footer {
+      background: linear-gradient(95deg, #2e1c22, #1f1218);
+      color: #ffdfe8;
+    }
+
+    .footer-link {
+      color: #ffbfcf;
+      transition: 0.2s;
+      text-decoration: none;
+    }
+
+    .footer-link:hover {
+      color: #ff85a8;
+      letter-spacing: 0.5px;
+    }
+
+    .badge-catalog {
+      background: #ffe0e8;
+      color: #c74b6e;
+      padding: 8px 20px;
+      border-radius: 40px;
+      font-weight: 600;
+    }
+
+    /* PDF floating notification */
+    .pdf-toast {
+      position: fixed;
+      bottom: 30px;
+      right: 30px;
+      background: linear-gradient(115deg, #ff85a8, #ff5a82);
+      color: white;
+      padding: 12px 24px;
+      border-radius: 60px;
+      font-weight: 600;
+      z-index: 10001;
+      box-shadow: 0 10px 25px rgba(255, 60, 100, 0.4);
+      backdrop-filter: blur(8px);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      animation: slideIn 0.3s ease;
+    }
+
+    @keyframes slideIn {
+      from { transform: translateX(100px); opacity: 0; }
+      to { transform: translateX(0); opacity: 1; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- Custom Cursor Elements -->
+<div class="cursor-glow"></div>
+<div class="cursor-dot"></div>
+
+<!-- Navigation -->
+<nav class="navbar navbar-expand-lg py-3 px-3 px-md-5 fixed-top navbar-glass">
+  <div class="container">
+    <a class="navbar-brand fw-bold fs-2" href="#" style="font-family: 'Playfair Display', serif; background: linear-gradient(125deg, #d45a7e, #f77a9e); -webkit-background-clip:text; background-clip:text; color:transparent;">
+      <i class="fas fa-spa me-2" style="color: #ff7a9e;"></i>artas.beauty
+    </a>
+    <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarMain">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navbarMain">
+      <ul class="navbar-nav ms-auto mb-2 mb-lg-0 gap-3">
+        <li class="nav-item"><a class="nav-link nav-link-custom" href="#catalog-main">Catalog</a></li>
+        <li class="nav-item"><a class="nav-link nav-link-custom" href="#contact">Contact</a></li>
+        <li class="nav-item"><a class="nav-link nav-link-custom" href="index.html">Home</a></li>
+      </ul>
+      <div class="ms-lg-3 mt-2 mt-lg-0">
+        <a href="https://www.instagram.com/artas.beauty" target="_blank" class="btn-outline-pink btn"><i class="fab fa-instagram me-1"></i> Follow</a>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<!-- Hero Catalog Section -->
+<section id="catalog-main" class="d-flex align-items-center pt-5 mt-5" style="min-height: 40vh;">
+  <div class="container px-4 py-5 text-center">
+    <div data-aos="fade-up">
+      <h1 class="display-3 fw-bold" style="font-family: 'Playfair Display', serif; background: linear-gradient(135deg, #c74b6e, #ff7a9e); -webkit-background-clip:text; background-clip:text; color:transparent;">Our Beauty Catalog</h1>
+      <p class="lead mt-3">Explore our exclusive collections — Nails, Hair Styles, Makeup Looks.<br>Click "View Collection" to open the full PDF catalog.</p>
+    </div>
+  </div>
+</section>
+
+<!-- Catalog Grid Section -->
+<section class="py-5">
+  <div class="container py-4">
+    <div class="row g-5 justify-content-center">
+      
+      <!-- Nails Catalog Card - opens nails.pdf -->
+      <div class="col-md-4" data-aos="fade-up" data-aos-delay="0">
+        <div class="glass-card p-4 text-center h-100 catalog-category" data-category="nails" data-pdf="nails.pdf">
+          <div class="catalog-icon mx-auto"><i class="fas fa-fingerprint"></i></div>
+          <h2 class="fw-bold mt-3">Nails</h2>
+          <p class="mt-2">Gel extensions, 3D art, french manicure, chrome designs and more.</p>
+          <span class="badge-catalog d-inline-block mt-2"><i class="fas fa-file-pdf me-1"></i> PDF Catalog</span>
+          <div class="mt-4">
+            <button class="btn-pink-gradient btn-sm px-4 py-2 view-catalog-btn" data-pdf="nails.pdf">View Collection <i class="fas fa-arrow-right ms-1"></i></button>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Hair Style Catalog Card - opens hairstyle.pdf -->
+      <div class="col-md-4" data-aos="fade-up" data-aos-delay="100">
+        <div class="glass-card p-4 text-center h-100 catalog-category" data-category="hair" data-pdf="hairstyle.pdf">
+          <div class="catalog-icon mx-auto"><i class="fas fa-cut"></i></div>
+          <h2 class="fw-bold mt-3">Hair Style</h2>
+          <p class="mt-2">Trendy cuts, balayage, braids, updos, and keratin treatments.</p>
+          <span class="badge-catalog d-inline-block mt-2"><i class="fas fa-file-pdf me-1"></i> PDF Catalog</span>
+          <div class="mt-4">
+            <button class="btn-pink-gradient btn-sm px-4 py-2 view-catalog-btn" data-pdf="hair.pdf">View Collection <i class="fas fa-arrow-right ms-1"></i></button>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Makeup Catalog Card - opens grimet.pdf -->
+      <div class="col-md-4" data-aos="fade-up" data-aos-delay="200">
+        <div class="glass-card p-4 text-center h-100 catalog-category" data-category="makeup" data-pdf="grimet.pdf">
+          <div class="catalog-icon mx-auto"><i class="fas fa-brush"></i></div>
+          <h2 class="fw-bold mt-3">Makeup</h2>
+          <p class="mt-2">Bridal glam, editorial looks, soft glam, smokey eyes, and avant-garde.</p>
+          <span class="badge-catalog d-inline-block mt-2"><i class="fas fa-file-pdf me-1"></i> PDF Catalog</span>
+          <div class="mt-4">
+            <button class="btn-pink-gradient btn-sm px-4 py-2 view-catalog-btn" data-pdf="grimet.pdf">View Collection <i class="fas fa-arrow-right ms-1"></i></button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Contact Section -->
+<section id="contact" class="py-5">
+  <div class="container py-4">
+    <div class="row g-5">
+      <div class="col-lg-5" data-aos="fade-right">
+        <div class="glass-card p-4 h-100">
+          <h3 class="h3 fw-bold mb-3"><i class="fas fa-heart me-2" style="color:#e86f92;"></i> Get in touch</h3>
+          <ul class="list-unstyled mt-3">
+            <li class="mb-3 bg-white p-3 rounded-4 d-flex align-items-center gap-3"><i class="fas fa-phone-alt fs-5" style="color:#e86f92;"></i> <strong>+383 44 308 708</strong></li>
+            <li class="mb-3 bg-white p-3 rounded-4 d-flex align-items-center gap-3"><i class="fab fa-instagram fs-5" style="color:#e86f92;"></i> @artas.beauty</li>
+            <li class="mb-3 bg-white p-3 rounded-4 d-flex align-items-center gap-3"><i class="fas fa-map-marker-alt fs-5" style="color:#e86f92;"></i> Rruga Lekë Dukagjini, Dardani, Prishtinë</li>
+            <li class="mb-3 bg-white p-3 rounded-4 d-flex align-items-center gap-3"><i class="far fa-clock fs-5" style="color:#e86f92;"></i> Mon - Sat: 9:00 – 20:00</li>
+          </ul>
+          <div class="mt-3 p-3 rounded-4 text-center" style="background: linear-gradient(115deg, #ffeef4, #ffe2eb);">
+            <i class="fas fa-map-pin me-1"></i> Premium location in Prishtinë — book your exclusive session.
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-7" data-aos="fade-left">
+        <div class="glass-card p-4">
+          <h3 class="h3 fw-bold"><i class="fas fa-calendar-check me-2" style="color:#e86f92;"></i> Request appointment</h3>
+          <form id="appointmentForm">
+            <div class="row g-3 mt-2">
+              <div class="col-md-6">
+                <label class="form-label fw-semibold">Full name</label>
+                <input type="text" id="nameInput" class="form-control" required>
+              </div>
+              <div class="col-md-6">
+                <label class="form-label fw-semibold">Phone / Instagram</label>
+                <input type="text" id="contactInput" class="form-control" required>
+              </div>
+              <div class="col-12">
+                <label class="form-label fw-semibold">Select service</label>
+                <select id="serviceSelect" class="form-select">
+                  <option>Nails</option>
+                  <option>Hair Style</option>
+                  <option>Makeup</option>
+                  <option>Full Beauty Package</option>
+                </select>
+              </div>
+              <div class="col-12">
+                <label class="form-label fw-semibold">Message (optional)</label>
+                <textarea rows="3" id="msgText" class="form-control" placeholder="Tell us about your vision..."></textarea>
+              </div>
+              <div class="col-12">
+                <button type="submit" class="btn-pink-gradient w-100 py-3"><i class="fas fa-paper-plane me-2"></i> Send request →</button>
+              </div>
+              <div id="formStatus" class="text-center small mt-2 fw-semibold"></div>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer class="py-5 mt-4">
+  <div class="container">
+    <div class="row align-items-center gy-4">
+      <div class="col-md-6">
+        <h5 class="fw-bold"><i class="fas fa-spa me-2"></i>Arta's Beauty Studio</h5>
+        <p class="small opacity-75">#makeupartist #depilation #nailart — Where confidence meets art.</p>
+      </div>
+      <div class="col-md-6 text-md-end">
+        <a href="#" class="footer-link me-3"><i class="fab fa-instagram fa-2x"></i></a>
+        <a href="#" class="footer-link me-3"><i class="fab fa-tiktok fa-2x"></i></a>
+        <a href="#" class="footer-link"><i class="fab fa-whatsapp fa-2x"></i></a>
+        <p class="small mt-3 mb-0">© 2025 — Artas.beauty | Catalog Edition</p>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<script>
+  AOS.init({ duration: 800, once: true });
+  
+  // Custom Cursor Effect
+  const cursorGlow = $('.cursor-glow');
+  const cursorDot = $('.cursor-dot');
+  
+  $(document).on('mousemove', function(e) {
+    cursorGlow.css({ left: e.clientX + 'px', top: e.clientY + 'px' });
+    cursorDot.css({ left: e.clientX + 'px', top: e.clientY + 'px' });
+  });
+  
+  $('a, button, .glass-card, .catalog-category, .view-catalog-btn, .footer-link, .nav-link').on('mouseenter', function() {
+    cursorGlow.css({ width: '110px', height: '110px', background: 'radial-gradient(circle, rgba(255,122,158,0.8) 0%, rgba(255,90,130,0.5) 40%, rgba(255,122,158,0) 80%)', boxShadow: '0 0 40px rgba(255, 90, 130, 0.9)' });
+    cursorDot.css({ width: '12px', height: '12px', background: '#ff3a6b' });
+  }).on('mouseleave', function() {
+    cursorGlow.css({ width: '80px', height: '80px', background: 'radial-gradient(circle, rgba(255,122,158,0.5) 0%, rgba(255,90,130,0.3) 40%, rgba(255,122,158,0) 70%)', boxShadow: '0 0 25px rgba(255, 90, 130, 0.6)' });
+    cursorDot.css({ width: '8px', height: '8px', background: '#ff5a82' });
+  });
+  
+  // Function to show floating notification
+  function showPdfNotification(pdfName) {
+    const notification = $(`
+      <div class="pdf-toast">
+        <i class="fas fa-file-pdf fa-2x"></i>
+        <span>Opening ${pdfName} ...</span>
+        <i class="fas fa-external-link-alt"></i>
+      </div>
+    `);
+    $('body').append(notification);
+    setTimeout(() => {
+      notification.fadeOut(400, function() { $(this).remove(); });
+    }, 2000);
+  }
+  
+  // Function to open PDF file
+  function openPDF(pdfFilename) {
+    if (!pdfFilename) return;
+    
+    // Show notification
+    showPdfNotification(pdfFilename);
+    
+    // Open PDF in new tab
+    window.open(pdfFilename, '_blank');
+  }
+  
+  // Trigger PDF opening on button click
+  $('.view-catalog-btn').on('click', function(e) {
+    e.stopPropagation();
+    const pdfFile = $(this).data('pdf');
+    if (pdfFile) {
+      openPDF(pdfFile);
+    } else {
+      // Fallback: try to get from parent card
+      const parentCard = $(this).closest('.catalog-category');
+      const parentPdf = parentCard.data('pdf');
+      if (parentPdf) openPDF(parentPdf);
+    }
+  });
+  
+  // Also allow clicking on the whole card (but not if clicking on button)
+  $('.catalog-category').on('click', function(e) {
+    if ($(e.target).closest('.view-catalog-btn').length) return;
+    const pdfFile = $(this).data('pdf');
+    if (pdfFile) {
+      openPDF(pdfFile);
+    }
+  });
+  
+  // Form submission
+  $('#appointmentForm').on('submit', function(e) {
+    e.preventDefault();
+    const name = $('#nameInput').val().trim();
+    const contact = $('#contactInput').val().trim();
+    if (!name || !contact) {
+      $('#formStatus').html('<span class="text-danger bg-white p-1 rounded">Please fill in name & contact ✨</span>');
+      return;
+    }
+    $('#formStatus').html('<span class="text-success bg-white p-1 rounded"><i class="fas fa-spinner fa-pulse"></i> Sending to Arta...</span>');
+    setTimeout(() => {
+      $('#formStatus').html('<span class="text-success bg-white p-1 rounded"><i class="fas fa-check-circle"></i> Thank you ' + name + '! We will contact you within 2h 💖</span>');
+      $('#appointmentForm')[0].reset();
+    }, 1000);
+  });
+  
+  // Smooth scroll for anchor links
+  $('a[href^="#"]').on('click', function(e) {
+    let hash = this.hash;
+    if (hash && hash !== "#") {
+      e.preventDefault();
+      $('html, body').animate({ scrollTop: $(hash).offset().top - 70 }, 600);
+    }
+  });
+  
+  // Dynamic navbar background on scroll
+  $(window).on('scroll', function() {
+    if ($(window).scrollTop() > 50) {
+      $('.navbar').css({ 'background': 'rgba(255, 245, 248, 0.98)', 'boxShadow': '0 4px 20px rgba(0,0,0,0.05)' });
+    } else {
+      $('.navbar').css({ 'background': 'rgba(255, 245, 248, 0.95)', 'boxShadow': 'none' });
+    }
+  });
+  
+  // Preload hint for PDF files (console log only)
+  console.log('Catalog page ready. PDF files needed: nails.pdf, hairstyle.pdf, grimet.pdf');
+  console.log('Please place your PDF files in the same directory as this HTML file.');
+</script>
+</body>
+</html>
